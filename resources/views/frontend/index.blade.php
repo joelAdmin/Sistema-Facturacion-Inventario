@@ -1,0 +1,1 @@
+@extends('frontend.plantilla.fashi.base')

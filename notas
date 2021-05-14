@@ -1,0 +1,18 @@
+1.- crear tabla apps 
+2. incluir la clave foranea app_id en la siguientes tablas y modificar los respectivs seeder.
+   - users  
+   - categorias
+   - marcas
+   - productos
+   - producto_bodega
+   - bodegas
+   - ventas 
+   - ventaDetalles
+   - tipoVenta
+   - compras 
+   - compraDetalles
+   - tipoCompra
+   - traslados
+   - entradas
+   - salidas
+   - datos 

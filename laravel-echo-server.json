@@ -1,0 +1,33 @@
+{
+    "authHost": "apppagina.pe",
+    "authEndpoint": "/broadcasting/auth",
+    "clients": [],
+    "database": "mysql",
+    "databaseConfig": {
+        "redis": {},
+        "mysql": {
+            "databasePath": "/database/laravel-echo-server.mysql"
+        }
+    },
+    "devMode": true,
+    "host": "apppagina.pe",
+    "port": "6001",
+    "protocol": "http",
+    "socketio": {},
+    "secureOptions": 67108864,
+    "sslCertPath": "",
+    "sslKeyPath": "",
+    "sslCertChainPath": "",
+    "sslPassphrase": "",
+    "subscribers": {
+        "http": true,
+        "redis": false,
+        "mysql": true
+    },
+    "apiOriginAllow": {
+        "allowCors": false,
+        "allowOrigin": "",
+        "allowMethods": "",
+        "allowHeaders": ""
+    }
+}

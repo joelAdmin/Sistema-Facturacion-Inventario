@@ -1,0 +1,18 @@
+apt install php7.0-intl
+Open your php.ini file
+
+find
+
+;extension=intl
+
+remove semicolon to make it:
+
+extension=intl
+
+save
+
+This worked for my php7.2 on macOS Catalina 10.15.2
+
+https://mike42.me/blog/2015-03-getting-a-usb-receipt-printer-working-on-linux
+https://parzibyte.me/blog/2020/03/04/laravel-imprimir-ticket-impresora-termica/
+https://parzibyte.me/blog/2017/09/10/imprimir-ticket-en-impresora-termica-php/

@@ -1,0 +1,56 @@
+https://www.tutsmake.com/laravel-6-ajax-databatable-crud-project-with-example-tutorial/
+https://www.tutsmake.com/laravel-5-8-datatables-ajax-crud-tutorial/
+
+
+Observaciones Sistema nuevo de SIE 
+1 En el logín el boton de ingreso está des alineado (LISTO)
+2 Cambiar el logo por el logo Nuevo  (LISTO)
+3 en la parte superior no está icono (LISTO)
+4 en la creacion del Item genera un erro al guardar con formato en el campo de detalle  (LISTO)
+5 el formulario de edición es diferente al formulario de agregar (LISTO)
+6 cuando se elimina un item sale error y no lo elimina 
+7 colocar vista previa de la imagen del producto al seleccionarlo 
+8 las alertas dicen dwwwwwdwww  (LISTO)
+
+
+9 en las bodegas dice en la alerta de que la bodega ya esta , aparece en ingles Traslados (lISTO)
+10 no debe seleccionar la misma bodega (LISTO)
+11 CUANDO SELECCIONA BODEGA  LIMPA EL CAMPO BUSCAR PRODUCTO EN TRASLADO (LISTO)
+12 QUE SE PUEDA EDITAR CANTIDAD EN TRASLADO Y VALIDAR CUANDO SE INGRESE VALORES INCORRECTOS Y CUANDO SE DEJE EN 
+CERO AUTOMATICAMENTE COLOCA 1 EN EL CASO QUE COLOQUE UNA CANTIDAD SUPERIOR AL STOCK ENVIA UNA ARVENTNCIA Y COLOCA UNA 
+CANTIDA AUTOMATICAMENTE EN TRASLADO (LISTO)
+13 SE QUITO LA COLUMNA DETALLES DE LA TABLA TRASLADO TEMP
+14 SOLUCIONADO PROBLEMA DE MOSTRAR FECHA EN LA TABLA DE TRASLADO
+15 SE INSTALO LA LIBRERIA DOMPDF PARA EL MANEJO DE PDF(LISTO)
+
+11 en la cantidad de unidades disponible me deja mover mas unidades de las que tengo disponible (LISTO)
+12 en la lista de productos no me muestra traslados 
+13 el stock no está cambiando 
+14 al agregar la referencia 
+
+16 no muestra el detalle traslado (LISTO)
+17 Donde dice Descargar no hace nada, supongo que era eliminar , esto no debe ir
+18.- CUANDO SE ESTA CREANDO UNA COMPRA EL SISTEMA ME ESTA TOMANDO EL PRECION DE VENTA 
+19.- EVITAR QUE SE GUARDEN LAS FACTURAS EN CERO 0 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+1.- falta hacer registro de subcategoria
+2.- ver tema de precio de precio de venta y compra a la hora de registrar una referencia
+3 - mnodulo para registrar marca 
+4.- gestor de producto mostrar tambien los que no estan en bodega(******LISTO******)
+5.- crear seeder para los tipos de compra(******LISTO******)
+6.- cuando se anule una factura COMPRA restar en el stock(******LISTO******)
+7.- informes de factura corregir le prcio unitario que se igual al de venta o compra .(******LISTO******)
+8.- cuando se le da al boton nueva factuta compra en el modal que haga el hide para que se quite (******LISTO******)
+9.- verificar que no se ejecute la compra con el enter
+10.- que se pueda editar cantidad en compra (******* LISTO ***********)
+11.- en gestor de compras ver el total (******* LISTO ***********)
+12.- tota de compras en gestor de factura compra y venta (******* LISTO ***********)
+13.- modificar lista de productos en gestor de productos(******LISTO******)
+14.- en venta cuando me tre valores por defecto del precio de venta me esta mostrando un total  difrente por item revisar
+15.- modulo de pedidos pediente
+16.- cuando guarde traslado que limpie la pantalla inicial(***********LISTO**********)
+17.- validar cuando se cambie de bodega en la venta, compra y traslado se limpie la tabla temporales. (******* LISTO ***********)
+18.- que se pueda ingresar valores de cantidad en ventas y compras (******* LISTO ***********)
+19.- informe de traslados. (*** LISTO **);
+20.- VERIFICAR LOS CAMPOS DE VALORES UNICO COMO CODIGO Y EMAIL QUE N PRESENTE PROBLEMA DE VALIDACION CON EL SISTEMA SOFTDELETES (**IMPORTANTE**)
+21.- verificar  CKEDITOR.instances.descripcion_.getData en editar cuenta de banco .

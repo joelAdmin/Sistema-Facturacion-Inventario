@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ asset('plantilla/login-form/fonts/icomoon/style.css') }}">
+
+    <link rel="stylesheet" href="{{ asset('plantilla/login-form/css/owl.carousel.min.css') }}">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{{ asset('plantilla/login-form/css/bootstrap.min.css') }}">
+    
+    <!-- Style -->
+    <link rel="stylesheet" href="{{ asset('plantilla/login-form/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('plantilla/AdminLTE-2.4.10/bower_components/font-awesome/css/font-awesome.min.css') }}">
+
+    <title>Facturación | Ingreso</title>
+  </head>
+  <body>
+  
+
+  <div class="d-md-flex half">
+    <div class="bg" style="background-image: url({{ asset('plantilla/login-form/images/bg_1.jpg') }})"></div>
+    <div class="contents">
+
+      <div class="container">
+        <div class="row align-items-center justify-content-center">
+          <div class="col-md-12">
+            <div class="form-block mx-auto">
+              <div class="text-center mb-5">
+                <h3 class="text-uppercase"><i class="fa fa-lock"></i> Ingresar  <strong> Usuario</strong></h3>
+              </div>
+              @if(Session::has('get_error'))
+                {!! Html::alert('alert-danger', 'glyphicon glyphicon-ban-circle', trans('form.error_login')) !!}
+              @endif
+              {!! Form::open(['url' => '/login', 'id' => 'login_form', 'class' => 'login_form form-horizontal', 'method' => 'POST', 'files' => false]) !!}
+                {{ csrf_field() }}
+                  <div class="row">
+                        {{ csrf_field() }}
+                        <div class="col-md-12">
+                       {!! Form::text_('user','user', null, null, trans('form.placeholder_user'), trans('form.title_user'), 1, $errors, array(4,12)) !!}
+                        
+                        </div>
+                  </div>
+                  <br/>
+                  <div class="row">
+                        <div class="col-md-12">
+                            {!! Form::password_('passwd','passwd', null, null, trans('form.placeholder_clave'), trans('form.title_clave'), 1, $errors, array(4,12)) !!}
+                        </div>
+                  </div>                
+                <div class="d-sm-flex mb-5 align-items-center">
+                  <label class="control control--checkbox mb-3 mb-sm-0">
+                    <span class="caption">
+                      <a href="#" data-toggle="modal" data-target="#registrar_modal" class="forgot-pass"><i class="fa fa-sign-in" aria-hidden="true"></i> Registrarse</a>
+                    </span>
+                    <!--<input type="checkbox" checked="checked"/>
+                    <div class="control__indicator"></div>-->
+                  </label>
+                  <span class="ml-auto"><a href="#" class="forgot-pass"><i class="fa fa-info-circle" aria-hidden="true"></i> Forgot Password</a></span> 
+                </div>
+
+                <!--<input type="submit" value="Iniciar Sesión" class="btn btn-block py-2 btn-success">-->
+                <button type="submit" class="btn btn-block py-2 btn-success"><i class="fa fa-users"></i> Iniciar Sesión</button>
+
+                <span class="text-center my-3 d-block">or</span>
+                
+                
+                <div class="">
+                <a href="#" class="btn btn-block py-2 btn-facebook">
+                  <!--<span class="icon-facebook mr-3"></span>--> <i class="fa fa-facebook"></i> Iniciar sesión facebook
+                </a>
+                <a href="#" class="btn btn-block py-2 btn-google">
+                  <!--<span class="icon-google mr-3"></span>-->
+                  <i class="fa fa-google"></i> Iniciar sesión Google</a>
+                </div>
+              {!! Form::close() !!} 
+            </div>
+          </div>
+        </div>
+      </div>
+    </div> 
+  </div>
+  <style type="text/css">
+    .disabled
+    {
+      pointer-events: none;
+
+      /* for "disabled" effect */
+      opacity: 0.5;
+      /*background: #CCC;*/
+    }
+  </style>
+  <div class="modal fade" id="registrar_modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl half2">
+      <div class="modal-content contents2">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel"><b><i class="fa fa-building-o" aria-hidden="true"></i> Datos de registro</b></h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        {!! Form::open(['url' => '/backend/app/store', 'id' => 'new_app', 'class' => 'form-horizontal', 'method' => 'POST', 'files' => false]) !!}
+        <div id="load" style="padding-top: 10%; padding-left: 20%; z-index: 3000; position: absolute; text-align: center;"></div>
+        <div class="modal-body" id="modal-body">
+           <!-- -->
+              {{ csrf_field() }}
+              <div class="row">
+                <div class="col-md-6">
+                  {!! Form::text_('namecompany','namecompany', 'Nombre Empresa', '', trans('form.placeholder'), 'Por favor, ingrese los nombres, gracias.', 1, $errors, array(4,12)) !!}
+                </div>  
+
+                <div class="col-md-6">
+                  {!! Form::text_('name','name', 'Nombres y Apellidos', '', trans('form.placeholder'), 'Por favor, ingrese los nombres, gracias.', 1, $errors, array(4,12)) !!}
+                </div>             
+              </div>
+              <div class="row">
+                  <div class="col-md-12">
+                    {!! Form::text_('email','email', 'Correo', '', trans('form.placeholder'), 'Por favor, ingresar aqui el correo electronico, gracias.', 0, $errors, array(4,12)) !!}
+                  </div>
+              </div>
+              <div class="row">
+                  <div class="col-md-12">
+                    {!! Form::textArea_('direccion','direccion', 'Dirección', '', 'Ingresar descripción', trans('form.title_text_company'), 0, $errors, array(4,12,6)) !!}
+                  </div>
+              </div><br/>             
+           <!-- -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="submitBtn" class="btn btn-secondary" data-dismiss="modal"><i class="fa fa-close"></i> Cerrar</button>
+          <button type="submit"  id="BtnEnviar" class="btn btn-success"><i class="fa fa-save"></i> Guardar</button>
+        </div>
+         {!! Form::close() !!}
+      </div>
+    </div>
+  </div>
+
+    <script src="{{ asset('plantilla/login-form/js/jquery-3.3.1.min.js') }}"></script>
+    <script src="{{ asset('plantilla/login-form/js/popper.min.js') }}"></script>
+    <script src="{{ asset('plantilla/login-form/js/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('plantilla/login-form/js/main.js') }}"></script>
+     <script src="{{ asset('js/app.js') }}"></script>
+
+     <script type="text/javascript">
+
+      function v1_form_app(form, method, urls, modal_id) 
+      { //revisar xq no funciona
+        $('#BtnEnviar').attr('disabled', true);
+        $('#modal-body').addClass('disabled');
+        $('#load').html('<center><img src="img/app/load.gif" class="align-items-center" width="15%" heigth="15%" alt="Cargando ..." /></center>');
+        $.ajax({
+                type: method, 
+                url: urls, 
+                data: $('#' + form + '').serialize(),
+                success: function(data) {
+                    var html = '';
+                    if (data.fail) 
+                    {
+                      $('#modal-body').removeClass('disabled');
+                      $('#BtnEnviar').attr('disabled', false);
+                      $('#load').html('');
+                      get_inputs_error(form, data); 
+                    } else {
+                        if (data.success) 
+                        {
+                            $('#modal-body').removeClass('disabled');
+                            $('#BtnEnviar').attr('disabled', false);
+                            $('#load').html('');
+                            $("#new_app").find(':input').each(function() {
+                                var elemento = this;
+                                if (elemento.id != '') {
+                                    $('#' + elemento.id + '').val('');
+                                }
+                            });  
+                            clear_inputs_error('new_app');                          
+                            $.notify({
+                                // options
+                                icon: data.fa,
+                                title: data.message,
+                                message: '....'
+                            }, {
+                                // settings
+                                type: data.color,
+                                allow_dismiss: true,
+                                showProgressbar: true,
+                                progress: 50,
+                                delay: 500,
+                                timer: 500
+                            });
+                            $('#'+modal_id).modal('hide');
+                            $('.modal-backdrop').remove();
+                        }
+                    }
+                },
+                error: function(xhr, status, error) {
+                    alert(xhr.responseText);
+                }
+        });
+        return false;
+      }
+       
+      $('#new_app').submit(function(e){
+          e.preventDefault();  
+          v1_form_app('new_app', 'POST', '/backend/app/store', 'registrar_modal');
+      });
+    </script>
+  </body>
+</html>
