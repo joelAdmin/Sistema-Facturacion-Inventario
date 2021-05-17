@@ -157,7 +157,10 @@ class GastoController extends Controller
         $sumatotal=0;
         foreach($gastos as $dato)
         {
-            $sumatotal += $dato->monto;
+            if($dato->status == 1)
+            {
+                $sumatotal += $dato->monto;
+            }
             if(!is_null($dato->dato_id ))
             {
                 $responsable = $dato->dato->nombre;

@@ -97,10 +97,7 @@
                                     $(this).removeClass('btn-danger');
                                     $(this).addClass('btn-success');
                                     $(this).html('<i class="fa fa-check-circle-o"></i>  Activo');
-                                });                           
-                                /*$('#anular_'+JsonResultRow.id).on('click', function(e){
-                                    destroyDatatable(JsonResultRow.id, 'table_gasto', '/backend/gasto/anular', 'fa fa-trash', 'fa fa-trash', 'fa fa-info-circle', '{{trans("notify.anular_title")}}', null, '{{trans("notify.anular_title3")}}', '{{trans("notify.anular_text")}}', '{{trans("notify.anular_text2")}}', '{{trans("notify.anular_text3")}}');    
-                                });*/
+                                });
                             });
                                                      
                             return '<button value="'+JsonResultRow.id+'" OnClick="anular(this);" id="anular_'+JsonResultRow.id+'"  title="Click aqui para." class="btn btn-success" data-toggle="modal" data-target="#myModal"><i class="fa fa-check-circle-o"></i> Activo</button>';
@@ -115,10 +112,6 @@
                     "render": function (data, type, JsonResultRow, meta) {
                         $(function(e){
                             $('#total_gasto').text(JsonResultRow.sumatotal);
-                            /*
-                            $('#eliminar_'+JsonResultRow.id).on('click', function(){                                               
-                                destroyDatatable(JsonResultRow.id, 'table_gasto', '/backend/gasto/destroy', 'fa fa-trash', 'fa fa-trash', 'fa fa-info-circle', '{{trans("notify.title")}}', null, '{{trans("notify.title3")}}', '{{trans("notify.text")}}', '{{trans("notify.text2")}}', '{{trans("notify.text3")}}'); 
-                            });*/
                         });
                         return '<button value="'+JsonResultRow.id+'" OnClick="eliminar(this);" id="eliminar_'+JsonResultRow.id+'" class="btn btn-danger" data-toggle="modal" data-target="#myModal"><i class="fa fa-trash"></i> Eliminar</button>';
                     }
@@ -136,7 +129,6 @@
         });
 
         $("#table_gasto").css("width","100%");
-        //para colocar el autoincremento
         t.on( 'order.dt search.dt', function () {
             t.column(0, {search:'applied', order:'applied'}).nodes().each( function (cell, i) {
                 cell.innerHTML = i+1;
@@ -158,8 +150,7 @@
         var dataTable = $('#table_gasto').dataTable();
         $("#search_").keyup(function() {
             dataTable.fnFilter(this.value);
-        });
-    
+        });    
 </script>
 <style type="text/css">
     .dataTables_filter {

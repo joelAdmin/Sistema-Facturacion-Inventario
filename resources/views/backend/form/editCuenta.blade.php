@@ -1,5 +1,5 @@
-<div class="row modal-body">
-    <div class="content">
+<div class="row modal-body" style="padding-top: 0px;">
+    <div class="content"    style="padding-top: 0px;">
         {!! Form::model($data, ['id' => 'edit_cuenta_form', 'route' => ['backend.banco.update', $data->id], 'class' => 'form-horizontal', 'method' => 'PUT', 'files' => false]) !!}
             {{ csrf_field() }}
             {!! Form::hidden('id', $data->id) !!}<div class="row">  
@@ -18,7 +18,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        {!! Form::textArea_ck('descripcion_','descripcion', 'Descripción de la cuenta:', 'fa fa-map-o', 'Ingresar descripción', trans('form.title_text_company'), 0, $errors, array(4,12,6)) !!}
+                        {!! Form::textArea_('descripcion_','descripcion', 'Descripción de la cuenta:', 'fa fa-map-o', 'Ingresar descripción', trans('form.title_text_company'), 0, $errors, array(4,12,6)) !!}
                     </div>
                 </div> 
                 <div class="row">
@@ -33,8 +33,6 @@
 <script type="text/javascript">
     $('#edit_cuenta_form').submit(function(e){
         e.preventDefault();
-        document.getElementById('descripcion_').value = editor.getData();
-        //send_form_table('edit_cuenta_form', 'POST', '/backend/banco/update', 'table_data');
         v1_form('edit_cuenta_form', 'POST', '/backend/banco/update', null, 'modal', 'table_data');
     });
 </script>

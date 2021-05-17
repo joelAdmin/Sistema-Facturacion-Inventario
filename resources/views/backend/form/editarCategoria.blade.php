@@ -1,5 +1,5 @@
-<div class="row modal-body">
-    <div class="content">
+<div class="row modal-body" style="padding-top: 0px;">
+    <div class="content" style="padding-top: 0px;">
         {!! Form::model($data, ['id' => 'edit_form', 'route' => ['backend.bodega.update', $data->id], 'class' => 'form-horizontal', 'method' => 'PUT', 'files' => false]) !!}
             {{ csrf_field() }}
             {!! Form::hidden('id', $data->id) !!}

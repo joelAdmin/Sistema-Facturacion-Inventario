@@ -5,6 +5,7 @@
         Route::get('/login', 'Backend\AdminController@index')->name('login');
         Route::post('/login', 'Backend\AuthController@login');
         Route::post('/backend/app/store', 'Backend\AdminController@storeNewApp');
+        Route::post('/validarsms', 'Backend\AuthController@validatesms');
        
          //Esta sera nuestra ruta de bienvenida.
         /*Route::get('/index', function () {

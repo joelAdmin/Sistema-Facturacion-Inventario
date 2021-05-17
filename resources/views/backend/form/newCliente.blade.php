@@ -1,5 +1,5 @@
-<div class="row modal-body">
-    <div class="content">
+<div class="row modal-body" style="padding-top: 0px;">
+    <div class="content" style="padding-top: 0px;">
         {!! Form::open(['url' => '/backend/cliente/store', 'id' => 'new_cliente', 'class' => 'form-horizontal', 'method' => 'POST', 'files' => true]) !!}
         <div class="row">  
             <div class="col-md-8">
@@ -71,7 +71,7 @@
          
         <div class="row">
             <div class="col-md-12" style="padding-left: 1%">
-                {!! Form::submit_(trans('form.btn_save'), ['id' =>'btn_save_new', 'Ingresar', 'class' => 'btn btn-lg btn-success save', 'fa' => 'fa fa-save']) !!} 
+                {!! Form::submit_(trans('form.btn_save'), ['id' =>'btn_save_new', 'Ingresar', 'class' => 'btn btn-lg btn-success save ', 'fa' => 'fa fa-save']) !!} 
             </div>
         </div>
         {!! Form::close() !!}

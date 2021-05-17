@@ -243,7 +243,7 @@ class HtmlProvider extends ServiceProvider
                                 </div>
                                 <div class="row modal-body">
                                     <div id="load" class="load" style="padding-top: 10%; padding-left: 20%; z-index: 3000; position: absolute; text-align: center;"></div>
-                                    <div class="content form-content">    
+                                    <div class="content form-content" >    
                                         <div id="content_'.$id.'">
                                         '.$message.'
                                         </div>
@@ -320,7 +320,7 @@ class HtmlProvider extends ServiceProvider
 
             $comp .= '<button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;';
 
-            $comp .= '</button>'.$message.'</div>';
+            $comp .= '</button>&nbsp'.$message.'</div>';
             
             return $comp;
         });

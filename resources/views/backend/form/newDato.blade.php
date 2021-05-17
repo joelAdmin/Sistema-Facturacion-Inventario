@@ -1,5 +1,5 @@
-<div class="row modal-body">
-    <div class="content">
+<div class="row modal-body" style="padding-top: 0px;">
+    <div class="content" style="padding-top: 0px;">
         {!! Form::open(['url' => '/backend/cliente/store', 'id' => 'new_dato', 'class' => 'form-horizontal', 'method' => 'POST', 'files' => true]) !!}
         <div class="row">  
             <div class="col-md-8">
@@ -59,7 +59,7 @@
 
                     <div class="row">
                         <div class="col-md-6">
-                            {!! Form::text_('telefono1','telefono1', 'Telefono 1', 'fa fa-phone-square ', trans('form.placeholder'), 'Ingrese el nombre de la categoria aqui.', 1, $errors, array(4,12)) !!}
+                            {!! Form::text_('telefono1','telefono1', 'Telefono 1', 'fa fa-phone-square ', trans('form.placeholder'), 'Ingrese el nombre de la categoria aqui.', false, $errors, array(4,12)) !!}
                         </div>  
                         <div class="col-md-6">
                             {!! Form::text_('telefono2','telefono2', 'Telefono 2', 'fa fa-mobile', trans('form.placeholder'), 'Ingrese el nombre de la categoria aqui.', 0, $errors, array(4,12)) !!}
@@ -69,14 +69,62 @@
             </div>
         </div>
          
-            {!! Form::submit_(trans('form.btn_save'), ['id' =>'btn_new_empresa', 'Ingresar', 'class' => 'btn btn-success', 'fa' => 'fa fa-save']) !!}  
+            {!! Form::submit_(trans('form.btn_save'), ['id' =>'btn_new_empresa', 'Ingresar', 'class' => 'btn btn-lg btn-success pull-right', 'fa' => 'fa fa-save']) !!}  
         {!! Form::close() !!}
     </div>
 </div>
 
 <script type="text/javascript">
+    function send_form_datos(form, method, urls) 
+    {
+        var formData = new FormData($('#' + form)[0]); //solo cuando se envia imagenes
+        $.ajax({
+            type: method,
+            url: urls, 
+            data: formData,
+            mimeType: "multipart/form-data",
+            contentType: false,
+            cache: false,
+            processData: false,
+            success: function(data) {
+                var html = '';
+                var data = eval('(' + data + ')'); 
+                $('.loading').hide(); 
+                if (data.fail) 
+                {
+                    get_inputs_error(form, data); 
+
+                } else {
+                    if (data.success) 
+                    {
+                        clear_inputs_error(form); 
+                        clear_form(form);
+                        $('#dato_modal').modal('hide');
+                        $.notify({
+                            // options
+                            icon: 'fa  fa-check',
+                            title: ' Guardando datos',
+                            message: '....'
+                        }, {
+                            // settings
+                            type: 'success',
+                            allow_dismiss: true,
+                            showProgressbar: true,
+                            progress: 50,
+                            delay: 500,
+                            timer: 500
+                        });                        
+                    }
+                }
+            },
+            error: function(xhr, status, error) {
+                alert(xhr.responseText);
+            }
+        });
+        return false;
+    }
     $('#new_dato').submit(function(e){
         e.preventDefault();
-        v1_form_file('new_dato', 'POST', '/backend/dato/store',null, 'dato_modal', null);
+        send_form_datos('new_dato', 'POST', '/backend/dato/store');
     });
 </script>

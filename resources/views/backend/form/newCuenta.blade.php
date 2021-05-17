@@ -16,7 +16,7 @@
  </div>
  <div class="row">
     <div class="col-md-12">
-        {!! Form::textArea_ck('descripcion','descripcion', 'Descripción de la cuenta:', 'fa fa-map-o', 'Ingresar descripción', trans('form.title_text_company'), 0, $errors, array(4,12,6)) !!}
+        {!! Form::textArea_('descripcion','descripcion', 'Descripción de la cuenta:', 'fa fa-map-o', 'Ingresar descripción', trans('form.title_text_company'), 0, $errors, array(4,12,6)) !!}
     </div>
 </div> 
 

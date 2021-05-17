@@ -1,5 +1,8 @@
 <!-- buscardor para tablas -->
 <div class="row">
+    <div class="col-md-8">
+       
+    </div>
     {!! Form::open(['url' => '#', 'id' => 'form_search', 'class' => 'form-horizontal', 'method' => 'GET', 'files' => false]) !!}
         <div class="col-md-4">                            
             {!! Form::search_('search_', 'search_', ['nombre'=>'nombre', 'correo'=>'correo', 'telefono'=>'telefono'], $errors, array(3,12) ) !!}

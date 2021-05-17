@@ -29,55 +29,75 @@
       <div class="container">
         <div class="row align-items-center justify-content-center">
           <div class="col-md-12">
-            <div class="form-block mx-auto">
-              <div class="text-center mb-5">
-                <h3 class="text-uppercase"><i class="fa fa-lock"></i> Ingresar  <strong> Usuario</strong></h3>
+            @if(Session::has('validator_sms'))
+              <div class="form-block mx-auto">
+                <div class="text-center mb-5">
+                  <h3 class="text-uppercase"><i class="fa fa-send"></i> Validar <strong> Cuenta</strong></h3>
+                </div>
+                {!! Form::open(['url' => '/validarsms', 'id' => 'validarsms', 'class' => 'login_form form-horizontal', 'method' => 'POST', 'files' => false]) !!}
+                  {{ csrf_field() }}
+                    <div class="row">
+                          {{ csrf_field() }}
+                            {!! Form::text_('codigo','codigo', null, null, 'Ingresar código', 'Por favor, validar el código que fue enviado al correo electronico', 1, $errors, array(4,12)) !!}               
+                    </div>
+                    <span class="text-center my-3 d-block"></span>
+                    <div class="row">
+                       <div class="col-md-12">
+                        <button type="submit" class="btn btn-block py-2 btn-success"><i class="fa fa-users"></i> Validar código</button>
+                      </div>
+                    </div>
+                 {!! Form::close() !!} 
               </div>
-              @if(Session::has('get_error'))
-                {!! Html::alert('alert-danger', 'glyphicon glyphicon-ban-circle', trans('form.error_login')) !!}
-              @endif
-              {!! Form::open(['url' => '/login', 'id' => 'login_form', 'class' => 'login_form form-horizontal', 'method' => 'POST', 'files' => false]) !!}
-                {{ csrf_field() }}
-                  <div class="row">
-                        {{ csrf_field() }}
-                        <div class="col-md-12">
-                       {!! Form::text_('user','user', null, null, trans('form.placeholder_user'), trans('form.title_user'), 1, $errors, array(4,12)) !!}
-                        
-                        </div>
+            @else
+              <div class="form-block mx-auto">
+                <div class="text-center mb-5">
+                  <h3 class="text-uppercase"><i class="fa fa-lock"></i> Ingresar  <strong> Usuario</strong></h3>
+                </div>
+                @if(Session::has('get_error'))                
+                  {!! Html::alert('alert-danger', 'fa fa-exclamation-triangle', Session::get('get_error')) !!}
+                @endif
+                {!! Form::open(['url' => '/login', 'id' => 'login_form', 'class' => 'login_form form-horizontal', 'method' => 'POST', 'files' => false]) !!}
+                  {{ csrf_field() }}
+                    <div class="row">
+                          {{ csrf_field() }}
+                          <div class="col-md-12">
+                            {!! Form::text_('user','user', null, null, trans('form.placeholder_user'), trans('form.title_user'), 1, $errors, array(4,12)) !!}                        
+                          </div>
+                    </div>
+                    <br/>
+                    <div class="row">
+                          <div class="col-md-12">
+                              {!! Form::password_('passwd','passwd', null, null, trans('form.placeholder_clave'), trans('form.title_clave'), 1, $errors, array(4,12)) !!}
+                          </div>
+                    </div>                
+                  <div class="d-sm-flex mb-5 align-items-center">
+                    <label class="control control--checkbox mb-3 mb-sm-0">
+                      <span class="caption">
+                        <a href="#" data-toggle="modal" data-target="#registrar_modal" class="forgot-pass"><i class="fa fa-sign-in" aria-hidden="true"></i> Registrarse</a>
+                      </span>
+                      <!--<input type="checkbox" checked="checked"/>
+                      <div class="control__indicator"></div>-->
+                    </label>
+                    <span class="ml-auto"><a href="#" class="forgot-pass"><i class="fa fa-info-circle" aria-hidden="true"></i> Forgot Password</a></span> 
                   </div>
-                  <br/>
-                  <div class="row">
-                        <div class="col-md-12">
-                            {!! Form::password_('passwd','passwd', null, null, trans('form.placeholder_clave'), trans('form.title_clave'), 1, $errors, array(4,12)) !!}
-                        </div>
-                  </div>                
-                <div class="d-sm-flex mb-5 align-items-center">
-                  <label class="control control--checkbox mb-3 mb-sm-0">
-                    <span class="caption">
-                      <a href="#" data-toggle="modal" data-target="#registrar_modal" class="forgot-pass"><i class="fa fa-sign-in" aria-hidden="true"></i> Registrarse</a>
-                    </span>
-                    <!--<input type="checkbox" checked="checked"/>
-                    <div class="control__indicator"></div>-->
-                  </label>
-                  <span class="ml-auto"><a href="#" class="forgot-pass"><i class="fa fa-info-circle" aria-hidden="true"></i> Forgot Password</a></span> 
-                </div>
 
-                <!--<input type="submit" value="Iniciar Sesión" class="btn btn-block py-2 btn-success">-->
-                <button type="submit" class="btn btn-block py-2 btn-success"><i class="fa fa-users"></i> Iniciar Sesión</button>
+                  <!--<input type="submit" value="Iniciar Sesión" class="btn btn-block py-2 btn-success">-->
+                  <button type="submit" class="btn btn-block py-2 btn-success"><i class="fa fa-users"></i> Iniciar Sesión</button>
 
-                <span class="text-center my-3 d-block">or</span>
-                
-                
-                <div class="">
-                <a href="#" class="btn btn-block py-2 btn-facebook">
-                  <!--<span class="icon-facebook mr-3"></span>--> <i class="fa fa-facebook"></i> Iniciar sesión facebook
-                </a>
-                <a href="#" class="btn btn-block py-2 btn-google">
-                  <!--<span class="icon-google mr-3"></span>-->
-                  <i class="fa fa-google"></i> Iniciar sesión Google</a>
-                </div>
-              {!! Form::close() !!} 
-            </div>
+                  <span class="text-center my-3 d-block">or</span>
+                  
+                  
+                  <div class="">
+                  <a href="#" class="btn btn-block py-2 btn-facebook">
+                    <!--<span class="icon-facebook mr-3"></span>--> <i class="fa fa-facebook"></i> Iniciar sesión facebook
+                  </a>
+                  <a href="#" class="btn btn-block py-2 btn-google">
+                    <!--<span class="icon-google mr-3"></span>-->
+                    <i class="fa fa-google"></i> Iniciar sesión Google</a>
+                  </div>
+                {!! Form::close() !!} 
+              </div>
+            @endif
           </div>
         </div>
       </div>
@@ -87,7 +107,6 @@
     .disabled
     {
       pointer-events: none;
-
       /* for "disabled" effect */
       opacity: 0.5;
       /*background: #CCC;*/

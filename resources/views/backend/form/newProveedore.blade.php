@@ -1,5 +1,5 @@
-<div class="row modal-body">
-    <div class="content">
+<div class="row modal-body" style="padding-top: 0px;">
+    <div class="content" style="padding-top: 0px;">
         {!! Form::open(['url' => '/backend/proveedore/store', 'id' => 'new_proveedore', 'class' => 'form-horizontal', 'method' => 'POST', 'files' => true]) !!}
         <div class="row">  
             <div class="col-md-8">
@@ -49,7 +49,7 @@
 
                     <div class="row">
                         <div class="col-md-6">
-                            {!! Form::text_('telefono1','telefono1', 'Telefono 1', 'fa fa-phone-square ', trans('form.placeholder'), 'Ingrese el nombre de la categoria aqui.', 1, $errors, array(4,12)) !!}
+                            {!! Form::text_('telefono1','telefono1', 'Telefono 1', 'fa fa-phone-square ', trans('form.placeholder'), 'Ingrese el nombre de la categoria aqui.', 0, $errors, array(4,12)) !!}
                         </div>  
                         <div class="col-md-6">
                             {!! Form::text_('telefono2','telefono2', 'Telefono 2', 'fa fa-mobile', trans('form.placeholder'), 'Ingrese el nombre de la categoria aqui.', 0, $errors, array(4,12)) !!}

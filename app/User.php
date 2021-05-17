@@ -41,4 +41,8 @@ class User extends Authenticatable
     public function archivo(){
         return $this->belongsTo('App\Models\Backend\Archivo');
     }
+
+    public function app(){
+        return $this->belongsTo('App\Models\Backend\App');
+    }
 }

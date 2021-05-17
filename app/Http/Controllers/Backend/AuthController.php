@@ -11,55 +11,79 @@ use Illuminate\Support\Facades\Redirect;
 //use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Session;
+use App\User;
+use App\Models\Backend\App;
 
 class AuthController extends Controller
 {
+
+	public function validatesms()
+	{
+		$inputs = Request::all();
+		$rules = ['codigo'   => 'required'];
+		$Validator = Validator::make($inputs, $rules);
+		if($Validator->fails()) 
+		{
+			//return Redirect::to('/login')->with('validator_sms', 'Se necesita validar usuario.')->withInput();
+			return Redirect::to('/login')->with('validator_sms', 'Se necesita validar usuario.')->withErrors($Validator->errors())->withInput(Request::except('passwd'));
+		}else
+		{
+
+		}
+	}
+
     public function login()
 	{
-        // we get the data the form (obtenemos los datos del formulario)
         $inputs = Request::all();
-        //dd($inputs);
 		$data = [
-			 'email'     => $inputs['user'],
-			//  'empresa'     => Input::get('empresa'),
-		     'password' => $inputs['passwd']
+			'email'    => $inputs['user'],
+		    'password' => $inputs['passwd']
 		];
 		
         $rules = 
         [
-            'user'   => 'required|min:4|max:20|email',
+            'user'   => 'required|min:4|max:50|email',
             'passwd' => 'required',
 		];
-        $Validator = Validator::make($inputs, $rules);
-		if ($Validator->fails()) 
-		{
-			return Redirect::to('/login')->withErrors($Validator->errors())->withInput(Request::except('passwd'));
-		}else
+
+		$user = User::where('email', $inputs['user'])->first();
+		if(!empty($user))
 		{	
-			if(Auth::attempt($data))
+			$app = App::find($user->app_id);		
+			if($app->smsstatus==0)
 			{
-				/***if our data is correct will show the page home 
-                        (Si nuestros datos son correctos mostramos la página de inicio)***/
-				return Redirect::intended('/index');
-			}else
-			{
-				/***if the data is not the correct, will return to login and we show an error 
-		   		(Si los datos no son los correctos volvemos al login y mostramos un error)***/
-                 return Redirect::to('/login')->with('get_error', trans('form.error_login'))->withInput();
-                // return Redirect::to('/login')->withErrors($Validator->errors())->withInput(Request::except('passwd'))->withInput(Request::except('user'));
-		 		// return Redirect::to('/')->with('mensaje_error', 'error')->withInput();
+				return Redirect::to('/login')->with('validator_sms', 'Se necesita validar usuario.')->withInput();
 			}
-		}	
+
+			if($app->status==0)
+			{
+				return Redirect::to('/login')->with('get_error', 'Usuario bloqueado o inactivo.')->withInput();
+			}
+
+		    $Validator = Validator::make($inputs, $rules);
+			if ($Validator->fails()) 
+			{
+				return Redirect::to('/login')->withErrors($Validator->errors())->withInput(Request::except('passwd'));
+			}else
+			{	
+				if(Auth::attempt($data))
+				{
+					return Redirect::intended('/index');
+				}else
+				{
+		            return Redirect::to('/login')->with('get_error', trans('form.error_login'))->withInput();
+				}
+			}				
+		}else
+		{
+			return Redirect::to('/login')->with('get_error', 'Usuario no existe.')->withInput();
+		}
     }
     
     public function logout()
     {
-        // we closed the session (Cerramos la sesión)
 		Auth::logout();
-		// elimino datos de la session
 		Request::session()->flush();
-        /*** we returned to login and showed a message indicating was closed the session
-         (Volvemos al login y mostramos un mensaje indicando que se cerró la sesión)***/
         return Redirect::to('/login');
     }
 }
