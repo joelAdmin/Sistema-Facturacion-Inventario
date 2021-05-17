@@ -34,6 +34,9 @@
                 <div class="text-center mb-5">
                   <h3 class="text-uppercase"><i class="fa fa-send"></i> Validar <strong> Cuenta</strong></h3>
                 </div>
+                 @if(Session::has('validator_sms_get'))                
+                  {!! Html::alert('alert-danger', 'fa fa-exclamation-triangle', Session::get('validator_sms_get')) !!}
+                 @endif
                 {!! Form::open(['url' => '/validarsms', 'id' => 'validarsms', 'class' => 'login_form form-horizontal', 'method' => 'POST', 'files' => false]) !!}
                   {{ csrf_field() }}
                     <div class="row">
@@ -55,6 +58,8 @@
                 </div>
                 @if(Session::has('get_error'))                
                   {!! Html::alert('alert-danger', 'fa fa-exclamation-triangle', Session::get('get_error')) !!}
+                @elseif(Session::has('message_true'))
+                  {!! Html::alert('alert-success', 'fa fa-check', Session::get('message_true')) !!}
                 @endif
                 {!! Form::open(['url' => '/login', 'id' => 'login_form', 'class' => 'login_form form-horizontal', 'method' => 'POST', 'files' => false]) !!}
                   {{ csrf_field() }}

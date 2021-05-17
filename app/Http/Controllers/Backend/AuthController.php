@@ -24,11 +24,32 @@ class AuthController extends Controller
 		$Validator = Validator::make($inputs, $rules);
 		if($Validator->fails()) 
 		{
-			//return Redirect::to('/login')->with('validator_sms', 'Se necesita validar usuario.')->withInput();
-			return Redirect::to('/login')->with('validator_sms', 'Se necesita validar usuario.')->withErrors($Validator->errors())->withInput(Request::except('passwd'));
+			return Redirect::to('/login')->with('validator_sms', true)->withErrors($Validator->errors())->withInput(Request::except('passwd'));
 		}else
 		{
-
+			$app = App::where('sms', $inputs['codigo'])->first();
+			if(!empty($app))
+			{
+				$app->smsstatus = 1;
+				if($app->save())
+				{
+					return Redirect::to('/login')->with('message_true', 'Cuenta activada correctamente.')->withInput();
+				}else
+				{
+					return Redirect::to('/login')
+						->with('validator_sms', true)
+							->with('validator_sms_get', 'El se produjo un problema, por favor intente nuevamente.')
+								->withErrors($Validator->errors())
+									->withInput(Request::except('passwd'));
+				}				
+			}else
+			{
+				return Redirect::to('/login')
+						->with('validator_sms', true)
+							->with('validator_sms_get', 'El codigo no valido, intente nuevamente.')
+								->withErrors($Validator->errors())
+									->withInput(Request::except('passwd'));
+			}
 		}
 	}
 
@@ -57,7 +78,7 @@ class AuthController extends Controller
 
 			if($app->status==0)
 			{
-				return Redirect::to('/login')->with('get_error', 'Usuario bloqueado o inactivo.')->withInput();
+				return Redirect::to('/login')->with('get_error', 'Su periodo de prueba a finalizado, sistema bloqueado o inactivo.')->withInput();
 			}
 
 		    $Validator = Validator::make($inputs, $rules);
