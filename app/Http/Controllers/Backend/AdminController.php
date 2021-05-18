@@ -55,6 +55,7 @@ class AdminController extends Controller
              return response()->json(['fail' => true, 'errors' => $validator->getMessageBag()->toArray()]);
         }else
         {
+            $code = rand(0,100000);
             //$email = Functions::sendMessageEmail($request['name'], 'NEWEQWE12', $request['email']);
             if($email=true)
             {
@@ -63,9 +64,11 @@ class AdminController extends Controller
                 $app->codigo = rand(1000, 99999);
                 $app->nombre = 'Invitado - '.$request['name'];
                 $app->descripcion = 'Cuenta creada desde la web en tipo prueba.';
+                $app->sms = $code;
+                $app->status = true;
+                $user = new User();
                 if($app->save())
                 {
-                    $user = new User();
                     $user->name = $request['email'];
                     $user->email = $request['email'];
                     $user->password = \Hash::make('prueba');
@@ -341,7 +344,7 @@ class AdminController extends Controller
 
                     }
                 }
-                return response()->json(['success' => true, 'message' => trans('message_success')]);
+                return response()->json(['success' => true, 'message' => trans('message_success'), 'app_id'=>$app->id, 'user_id'=>$user->id]);
             }else
             {
                 return response()->json(['error' => true, 'message' => 'Email no se pudo enviar']);

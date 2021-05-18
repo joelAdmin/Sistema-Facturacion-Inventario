@@ -5,6 +5,7 @@
 	use PHPMailer\PHPMailer\PHPMailer;
 	use PHPMailer\PHPMailer\SMTP;
 	use PHPMailer\PHPMailer\Exception;
+	
     Class Functions 
     {
 		public function genera_num_rango($start, $count, $digits) {
@@ -74,7 +75,7 @@
 			
 		}
 
-		public static function  sendMessageEmail($user, $codigo, $email)
+		public static function  sendMessageEmailGmail($user, $codigo, $email)
 		{
 			$to = $email;
 			$subject  = "Recuperar clave";
@@ -127,6 +128,65 @@
 					/*for ($i=0; $i < count($_FILES['file']['tmp_name']) ; $i++) { 
 						$mail->addAttachment($_FILES['file']['tmp_name'][$i], $_FILES['file']['name'][$i]); // Optional name
 					}*/
+					
+					$mail->isHTML(true); // Set email format to HTML
+					
+					$mail->Subject = $subject;
+					$mail->Body    = $message;
+					// $mail->AltBody = plain text version of your message;								
+					$mail->send();	
+					return true;			
+			} catch (Exception $e) {
+				return false;// return back()->with('error','Message could not be sent.');
+			}
+		}
+
+		public static function  sendMessageEmail($user, $codigo, $email)
+		{
+			$to = $email;
+			$subject  = "Recuperar clave";
+			$headers  = "MIME-Version: 1.0" . "\r\n";
+			$headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
+			
+			$message = '<html>
+							<head>
+								<title>HTML</title>
+							</head>
+							<body>
+								<div style="width:730px;margin:0 auto;padding:20px;border:solid 1px #f2f2f2;background:white;margin-top:180px">
+									<center><img src="" style="width:300px" class="CToWUd"></center>
+									<p style="text-align:center">'.trans("label.functions_2").''.$user.'</p>
+									<p> '.trans("label.functions_3").' <b>'.$codigo.'</b> </p>
+									<p> '.trans("label.functions_4").' 
+									</p>
+									<p> '.trans("label.functions_5").'</p>
+									<p>'.trans("label.functions_6").'</p>
+									<p>'.trans("label.functions_7").'</p>
+									<div style="padding:10px;border-top:1px #111 solid;border-bottom:1px #111 solid">
+										Tu equipo 
+										<a href="https://message.chatastro.com/" target="_blank" >Chat astro</a>
+										<div class="yj6qo"></div>
+										<div class="adL"></div>
+									</div>
+									<div class="adL"></div>
+								</div>
+							</body>
+						</html>';
+						
+			$mail = new PHPMailer(true);
+			try {
+					// Mail server settings
+					$mail->SMTPDebug = 1; // Enable verbose debug output
+					$mail->Host = 'jlssystem.com'; // Specify main and backup SMTP servers
+					$mail->SMTPAuth = true; // Enable SMTP authentication
+					$mail->Username = 'info@jlssystem.com'; // SMTP username
+					$mail->Password = 't9mWk%28'; // SMTP password
+					$mail->SMTPSecure = 'tls'; // Enable TLS encryption, `ssl` also accepted
+					$mail->Port = 465; // TCP port to connect to
+					
+					$mail->setFrom('info@jlssystem.com', 'Info');
+					$mail->addAddress($to); // Add a recipient, Name is optional
+					
 					
 					$mail->isHTML(true); // Set email format to HTML
 					

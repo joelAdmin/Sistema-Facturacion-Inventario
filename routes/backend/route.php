@@ -6,6 +6,8 @@
         Route::post('/login', 'Backend\AuthController@login');
         Route::post('/backend/app/store', 'Backend\AdminController@storeNewApp');
         Route::post('/validarsms', 'Backend\AuthController@validatesms');
+        Route::get('/backend/app/resendcode', 'Backend\AuthController@resendcode');
+        Route::get('/backend/app/validatesmsajax/{app_id}/{user_id}', 'Backend\AuthController@validatesmsajax');
        
          //Esta sera nuestra ruta de bienvenida.
         /*Route::get('/index', function () {

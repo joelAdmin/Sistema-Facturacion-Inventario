@@ -37,19 +37,28 @@
                  @if(Session::has('validator_sms_get'))                
                   {!! Html::alert('alert-danger', 'fa fa-exclamation-triangle', Session::get('validator_sms_get')) !!}
                  @endif
+                 <div id="get_message">
+                </div>
                 {!! Form::open(['url' => '/validarsms', 'id' => 'validarsms', 'class' => 'login_form form-horizontal', 'method' => 'POST', 'files' => false]) !!}
-                  {{ csrf_field() }}
+                    {{ csrf_field() }}
                     <div class="row">
-                          {{ csrf_field() }}
-                            {!! Form::text_('codigo','codigo', null, null, 'Ingresar código', 'Por favor, validar el código que fue enviado al correo electronico', 1, $errors, array(4,12)) !!}               
+                        {!! Form::hidden('id', session()->get('app')->id) !!}
+                        {!! Form::hidden('user_id', session()->get('user')->id) !!}
+                        {!! Form::text_('codigo','codigo', null, null, 'Ingresar código', 'Por favor, validar el código que fue enviado al correo electronico', 1, $errors, array(4,12)) !!}               
                     </div>
                     <span class="text-center my-3 d-block"></span>
                     <div class="row">
                        <div class="col-md-12">
-                        <button type="submit" class="btn btn-block py-2 btn-success"><i class="fa fa-users"></i> Validar código</button>
+                        <button type="submit" class="btn btn-block py-2 btn-success"><i class="fa fa-send"></i> Validar código</button>
                       </div>
-                    </div>
+                    </div>                     
                  {!! Form::close() !!} 
+                 <span class="text-center my-3 d-block">or</span>
+                 <div class="row">
+                    <div class="col-md-12">
+                      <button class="btn btn-block py-2 btn-primary" id="btn_resend" data-id="{{session()->get('app')->id}}"><i class="fa fa-refresh"></i> Reenviar código</button>
+                    </div>
+                  </div>
               </div>
             @else
               <div class="form-block mx-auto">
@@ -83,7 +92,10 @@
                       <!--<input type="checkbox" checked="checked"/>
                       <div class="control__indicator"></div>-->
                     </label>
-                    <span class="ml-auto"><a href="#" class="forgot-pass"><i class="fa fa-info-circle" aria-hidden="true"></i> Forgot Password</a></span> 
+                    <span class="ml-auto">
+                      <a href="#" data-toggle="modal" data-target="#pass_modal" class="forgot-pass" class="forgot-pass">
+                        <i class="fa fa-info-circle" aria-hidden="true"></i> Forgot Password</a>
+                    </span> 
                   </div>
 
                   <!--<input type="submit" value="Iniciar Sesión" class="btn btn-block py-2 btn-success">-->
@@ -161,74 +173,123 @@
     </div>
   </div>
 
+  <div class="modal fade" id="pass_modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg half2">
+      <div class="modal-content contents2">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel"><b><i class="fa fa-building-o" aria-hidden="true"></i> Recuperar contraseña</b></h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        {!! Form::open(['url' => '/backend/app/passwback', 'id' => 'passwback', 'class' => 'form-horizontal', 'method' => 'POST', 'files' => false]) !!}
+        <div id="load_pass" style="padding-top: 10%; padding-left: 20%; z-index: 3000; position: absolute; text-align: center;"></div>
+        <div class="modal-body" id="modal-body">
+           <!-- -->
+              {{ csrf_field() }}   
+              <div class="row">
+                <div class="col-md-12">
+                  {!! Form::text_('user','user', null, null, trans('form.placeholder_user'), trans('form.title_user'), 1, $errors, array(4,12)) !!}                        
+                </div>
+              </div>      
+           <!-- -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="submitBtn_pass" class="btn btn-secondary" data-dismiss="modal"><i class="fa fa-close"></i> Cerrar</button>
+          <button type="submit"  id="BtnEnviar_pass" class="btn btn-success"><i class="fa fa-send"></i> Enviar</button>
+        </div>
+         {!! Form::close() !!}
+      </div>
+    </div>
+  </div>
+
     <script src="{{ asset('plantilla/login-form/js/jquery-3.3.1.min.js') }}"></script>
     <script src="{{ asset('plantilla/login-form/js/popper.min.js') }}"></script>
     <script src="{{ asset('plantilla/login-form/js/bootstrap.min.js') }}"></script>
     <script src="{{ asset('plantilla/login-form/js/main.js') }}"></script>
-     <script src="{{ asset('js/app.js') }}"></script>
+    <script src="{{ asset('js/app.js') }}"></script>
 
-     <script type="text/javascript">
-
-      function v1_form_app(form, method, urls, modal_id) 
-      { //revisar xq no funciona
-        $('#BtnEnviar').attr('disabled', true);
-        $('#modal-body').addClass('disabled');
-        $('#load').html('<center><img src="img/app/load.gif" class="align-items-center" width="15%" heigth="15%" alt="Cargando ..." /></center>');
-        $.ajax({
-                type: method, 
-                url: urls, 
-                data: $('#' + form + '').serialize(),
-                success: function(data) {
-                    var html = '';
-                    if (data.fail) 
-                    {
-                      $('#modal-body').removeClass('disabled');
-                      $('#BtnEnviar').attr('disabled', false);
-                      $('#load').html('');
-                      get_inputs_error(form, data); 
-                    } else {
-                        if (data.success) 
-                        {
-                            $('#modal-body').removeClass('disabled');
-                            $('#BtnEnviar').attr('disabled', false);
-                            $('#load').html('');
-                            $("#new_app").find(':input').each(function() {
-                                var elemento = this;
-                                if (elemento.id != '') {
-                                    $('#' + elemento.id + '').val('');
-                                }
-                            });  
-                            clear_inputs_error('new_app');                          
-                            $.notify({
-                                // options
-                                icon: data.fa,
-                                title: data.message,
-                                message: '....'
-                            }, {
-                                // settings
-                                type: data.color,
-                                allow_dismiss: true,
-                                showProgressbar: true,
-                                progress: 50,
-                                delay: 500,
-                                timer: 500
-                            });
-                            $('#'+modal_id).modal('hide');
-                            $('.modal-backdrop').remove();
-                        }
-                    }
-                },
-                error: function(xhr, status, error) {
-                    alert(xhr.responseText);
-                }
+    <script type="text/javascript">
+        function v1_form_app(form, method, urls, modal_id) 
+        {
+          $('#BtnEnviar').attr('disabled', true);
+          $('#modal-body').addClass('disabled');
+          $('#load').html('<center><img src="img/app/load.gif" class="align-items-center" width="15%" heigth="15%" alt="Cargando ..." /></center>');
+          $.ajax({
+                  type: method, 
+                  url: urls, 
+                  data: $('#' + form + '').serialize(),
+                  success: function(data) {
+                      var html = '';
+                      if (data.fail) 
+                      {
+                        $('#modal-body').removeClass('disabled');
+                        $('#BtnEnviar').attr('disabled', false);
+                        $('#load').html('');
+                        get_inputs_error(form, data); 
+                      } else {
+                          if (data.success) 
+                          {
+                              $('#modal-body').removeClass('disabled');
+                              $('#BtnEnviar').attr('disabled', false);
+                              $('#load').html('');
+                              $("#new_app").find(':input').each(function() {
+                                  var elemento = this;
+                                  if (elemento.id != '') {
+                                      $('#' + elemento.id + '').val('');
+                                  }
+                              });  
+                              clear_inputs_error('new_app');                          
+                              $.notify({
+                                  // options
+                                  icon: data.fa,
+                                  title: data.message,
+                                  message: '....'
+                              }, {
+                                  // settings
+                                  type: data.color,
+                                  allow_dismiss: true,
+                                  showProgressbar: true,
+                                  progress: 50,
+                                  delay: 500,
+                                  timer: 500
+                              });
+                              $('#'+modal_id).modal('hide');
+                              $('.modal-backdrop').remove();
+                              window.location.href = '/backend/app/validatesmsajax/'+data.app_id+'/'+data.user_id;
+                          }
+                      }
+                  },
+                  error: function(xhr, status, error) {
+                      alert(xhr.responseText);
+                  }
+          });
+          return false;
+        }
+         
+        $('#new_app').submit(function(e){
+            e.preventDefault();  
+            v1_form_app('new_app', 'POST', '/backend/app/store', 'registrar_modal');
         });
-        return false;
-      }
-       
-      $('#new_app').submit(function(e){
-          e.preventDefault();  
-          v1_form_app('new_app', 'POST', '/backend/app/store', 'registrar_modal');
-      });
+
+        $('#btn_resend').on('click', function(){
+          $.ajax({
+            type: 'get', 
+            url: '/backend/app/resendcode', 
+            data: {id:$(this).data('id')},
+            success: function(data) {
+              var html = '';
+              if(data.success)
+              {
+                $("#get_message").html('{!! Html::alert("alert-success", "fa fa-check", "Se envio el correo correctamente.") !!}');
+              } 
+            },
+            error: function(xhr, status, error) {
+              console.log(xhr.responseText);
+            }
+          });
+          return false;
+        });
     </script>
   </body>
 </html>
