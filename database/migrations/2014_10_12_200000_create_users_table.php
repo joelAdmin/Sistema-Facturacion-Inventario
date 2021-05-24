@@ -16,8 +16,8 @@ class CreateUsersTable extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('name');
-            //$table->string('email')->unique();
             $table->string('email');
+            $table->string('codigo')->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
 
@@ -30,6 +30,7 @@ class CreateUsersTable extends Migration
             $table->bigInteger('app_id')->unsigned();
             $table->foreign('app_id')->references('id')->on('apps');
 
+            $table->boolean('status')->default(0);
             $table->rememberToken();
             $table->timestamps();
         });

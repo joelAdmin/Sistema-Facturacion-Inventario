@@ -325,6 +325,17 @@ class HtmlProvider extends ServiceProvider
             return $comp;
         });
 
+        Html::macro('alert_v1', function ($id, $class, $icon, $message){
+              
+            $comp = '<div id="'.$id.'" class="alert '.$class.' alert-dismissable"><i class="'.$icon.'"></i>';
+
+            $comp .= '<button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;';
+
+            $comp .= '</button><label id="message_'.$id.'">&nbsp'.$message.'</label></div>';
+            
+            return $comp;
+        });
+
         Html::macro('box', function($name, $fa, $color){
             $html = '<div class="box box-'.$color.' " style="box-shadow: 0 15px 30px 0 rgba(0, 0, 0, 0.2);">
                                     <div class="box-header with-border">

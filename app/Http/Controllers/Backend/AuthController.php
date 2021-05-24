@@ -18,6 +18,56 @@ use App\Lib\Functions;
 class AuthController extends Controller
 {
 
+	public function passbackemail()
+	{
+		$request = Request::all();
+		$rules = ['user_email'   => 'required|email|max:50'];
+		$validator = Validator::make($request, $rules);		
+		if($validator->fails()) 
+		{
+			return response()->json(['fail' => true, 'errors' => $validator->getMessageBag()->toArray()]);
+		}else
+		{
+			$user = User::where('email', $request['user_email'])->first();
+			if(!empty($user))
+			{
+				$user->codigo = rand(1000, 99999);
+				//$user->status = 0;
+				if($user->save())
+				{
+					return response()->json(['success' => true, 'message' => trans('message_success'), 'app_id'=>$user->app_id, 'user_id'=>$user->id]);
+				}			 	
+			}else
+			{
+				return response()->json(['error' => true, 'message' => 'El usuario no existe.']); 
+			}
+		}
+	}
+
+	public function resendcodepass()
+    {
+    	$request = Request::all();
+    	$code = rand(0,100000);
+    	$user = User::find($request['id']);
+    	$user->codigo = $code;
+    	$email = $user->email;
+    	if($user->save())
+    	{
+    		//$validate_email = Functions::sendMessageEmail('user', $code, $email);
+    		$validate_email = true;
+    		if($validate_email == true)
+    		{
+    			return response()->json(['success' => true, 'message' => 'se ha enviado un correo con el nuevo código, para validar la cuenta, gracias.']);
+    		}else
+    		{
+    			return response()->json(['fail' => true, 'message' => 'El se produjo un problema, por favor intente nuevamente.']);
+    		}
+    	}else
+    	{
+    		return response()->json(['fail' => true, 'message' => 'El se produjo un problema, por favor intente nuevamente.']);
+    	}
+    }
+
 	public function validatesms()
 	{
 		$request = Request::all();
@@ -69,6 +119,67 @@ class AuthController extends Controller
 		}
 	}
 
+	public function validacodepass()
+	{
+		$request = Request::all();
+		$rules = ['codigo'   => 'required'];
+		$Validator = Validator::make($request, $rules);
+		
+		if($Validator->fails()) 
+		{
+			$app = App::where('id', $request['id'])->first();
+			$user = User::find($request['user_id']);
+			return Redirect::to('/login')
+				->with('valida_code_pass', true)
+					->with('app', $app)
+						->with('user', $user)
+							->withErrors($Validator->errors())
+								->withInput(Request::except('passwd'));
+		}else
+		{	
+			$user = User::where('codigo', $request['codigo'])->where('id', $request['user_id'])->first();		
+			if(!empty($user))
+			{
+				return Redirect::to('/login')
+					->with('valida_code_pass', true)
+						->with('update_pass', true)
+							->with('update_pass_success', 'Código fue verificado correctamente, por favor proceda ha cambiar su contraseña, gracias.')
+								->with('user', $user)
+									->withInput();
+				/*$user->status = 1;
+				if($user->save())
+				{
+					return Redirect::to('/login')
+						->with('valida_code_pass', true)
+							->with('update_pass', true)
+								->with('update_pass_success', 'Cuenta activada correctamente recuperar clave.')
+									->with('user', $user)
+										->withInput();
+				}else
+				{
+					return Redirect::to('/login')
+						->with('valida_code_pass', true)
+							->with('app', $app)
+								->with('user', $user)
+									->with('valida_code_pass_get', 'El se produjo un problema, por favor intente nuevamente.')
+										->withErrors($Validator->errors())
+											->withInput(Request::except('passwd'));
+				}	*/			
+			}else
+			{
+				$app = App::where('id', $request['id'])->first();
+				$user = User::find($request['user_id']);
+				return Redirect::to('/login')
+						->with('valida_code_pass', true)
+							->with('app', $app)
+								->with('user', $user)
+									->with('valida_code_pass_get', 'El codigo no valido, intente nuevamente.')
+										->withErrors($Validator->errors())
+											->withInput(Request::except('passwd'));
+			}
+		}
+	}
+
 	public function validatesmsajax($app_id, $user_id)
 	{
 		$app = App::find($app_id);
@@ -79,6 +190,30 @@ class AuthController extends Controller
 			{
 				return Redirect::to('/login')
 						->with('validator_sms', true)
+							->with('app', $app)
+								->with('user', $user)
+									->withInput();
+			}else
+			{
+				return abort(500);
+			}
+		}else
+		{
+			return abort(500);
+		}
+
+	}
+
+	public function validacodepassajax($app_id, $user_id)
+	{
+		$app = App::find($app_id);
+		if(!empty($app))
+		{
+			$user = User::find($user_id);
+			if(!empty($user))
+			{
+				return Redirect::to('/login')
+						->with('valida_code_pass', true)
 							->with('app', $app)
 								->with('user', $user)
 									->withInput();
@@ -114,7 +249,7 @@ class AuthController extends Controller
 			if($app->smsstatus==0)
 			{
 				return Redirect::to('/login')
-					->with('validator_sms', 'Se necesita validar usuario.')
+					->with('validator_sms', 'Se necesita validar la cuenta mediante el codigo que le fue enviado a su correo, gracias.')
 						->with('app', $app)
 							->with('user', $user)
 								->withInput();
@@ -124,6 +259,8 @@ class AuthController extends Controller
 			if($app->tipo==1 && $app->status==0)
 			{
 				return Redirect::to('/login')->with('get_error', 'Su periodo de prueba a finalizado, sistema bloqueado o inactivo.')->withInput();
+			}elseif($user->status == 0){
+				return Redirect::to('/login')->with('get_error', 'La cuenta de usuario se encuentra inhabilitada, gracias.')->withInput();
 			}
 
 		    $Validator = Validator::make($inputs, $rules);

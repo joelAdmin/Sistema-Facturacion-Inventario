@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Request;
+use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Validator;
 use Spatie\Permission\Models\Role;  
 use App\User; 
@@ -51,6 +52,34 @@ class UserController extends Controller
             array_push($arreglo, array('id' => $dato->id, 'perfil'=> $dato->getRoleNames(), 'name' => $dato->name, 'email' => $dato->email, 'created_at'=>$dato->created_at));  	
         }
        return datatables()->of($arreglo)->make(true);
+    }
+
+    public function updatepass()
+    {
+        $request = Request::all();
+        $id = $request['user_id'];
+        $rules = [
+            'pass'        => 'required|min:6',
+            'reppass' => 'required|min:6|same:pass',
+        ]; 
+        $validator = Validator::make($request, $rules);
+        $user = User::find($id);
+        if ($validator->fails()) 
+        {
+            return Redirect::to('/login')
+                ->with('valida_code_pass', true)
+                    ->with('update_pass', true)
+                        ->with('user', $user)
+                            ->withErrors($validator->errors())
+                                ->withInput(Request::except('pass'));
+        }else
+        {
+            $user->password = \Hash::make($request['pass']);
+            if($user->save())
+            {
+                return Redirect::to('/login')->with('message_true', 'La contraseña se actualizo correctamente.')->withInput();
+            }
+        }
     }
 
     public function store()
