@@ -17,10 +17,11 @@ class RedirectIfAuthenticated
      */
     public function handle($request, Closure $next, $guard = null)
     {
-        if (Auth::guard($guard)->check()) {
-            return redirect('/login');
+        if (Auth::guard($guard)->check()) 
+        {
+            //return redirect(RouteServiceProvider::INDEX);
+            return redirect()->to('/index');
         }
-
         return $next($request);
     }
 }

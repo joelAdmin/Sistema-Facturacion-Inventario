@@ -1,8 +1,27 @@
 <?php
+    use Illuminate\Support\Facades\Auth;
+
+    Route::group(['middleware'=>'guest'], function () {
+        Route::get('/', 'Backend\AdminController@index')->name('/');
+        Route::get('/login', 'Backend\AdminController@index')->name('login');
+    });
     Route::group(['middleware' => ['web']], function () 
     {
+        Route::get('terminos', function(){
+            return view('backend.view.terminos');
+        });
+
+        Route::get('/backend/menu/show/{id}', 'Backend\MenuController@show');
+
+        // laravel socialite
+        Route::get('auth/facebook', 'Backend\SocialAuthFacebookController@redirect');
+        Route::get('auth/facebook/callback', 'Backend\SocialAuthFacebookController@callback');
+
+        Route::get('/redirect', 'Backend\SocialAuthGoogleController@redirect');
+        Route::get('/callback', 'Backend\SocialAuthGoogleController@callback');
+
         Route::get('403', 'Backend\PermissionController@page403');
-        Route::get('/login', 'Backend\AdminController@index')->name('login');
+       
         Route::post('/login', 'Backend\AuthController@login');
         Route::post('/backend/app/store', 'Backend\AdminController@storeNewApp');
         Route::post('/validarsms', 'Backend\AuthController@validatesms');
@@ -13,16 +32,11 @@
         Route::get('/backend/app/resendcodepass', 'Backend\AuthController@resendcodepass');
         Route::post('/validacodepass', 'Backend\AuthController@validacodepass');
         Route::post('/updatepass', 'Backend\UserController@updatepass');
-       
-         //Esta sera nuestra ruta de bienvenida.
-        /*Route::get('/index', function () {
-            return view('backend.index');
-        })->middleware('auth');*/
 
         Route::get('/index', 'Backend\AdminController@inicio')->middleware('auth');
         Route::get('/index/{anio}', 'Backend\AdminController@inicio')->middleware('auth');     
         Route::get('/index/dashboard/fechaBox/{fecha}', 'Backend\AdminController@fechaBox')->middleware('auth');     
-
+        
         Route::group(['before' => 'auth'], function()
         {
             Route::get('/backend/informe/compra', 'Backend\CompraController@informe');
@@ -68,7 +82,7 @@
             Route::get('/backend/banner/destroy/{id}', 'Backend\BannerController@destroy');
             Route::get('/backend/banner/edit/{id}', 'Backend\BannerController@edit');
             Route::put('/backend/banner/update', ['as' => 'backend.banner.update', 'uses' => 'Backend\BannerController@update']);
-            /** Menu de opciones **/
+            // Menu de opciones 
             Route::get('/backend/menu/store',  'Backend\MenuController@index');
             Route::post('/backend/menu/store', 'Backend\MenuController@store');
             Route::get('/backend/menu/shows',  'Backend\MenuController@shows');
@@ -255,14 +269,12 @@
             Route::get('/backend/cgasto/edit/{id}', 'Backend\CgastoController@edit');
             Route::put('/backend/cgasto/update', ['as' => 'backend.cgasto.update', 'uses' => 'Backend\CgastoController@update']);
             Route::get('/backend/cgasto/destroy/{id}', 'Backend\CgastoController@destroy');
-           
-            /* 
-            Route::get('/backend/cingreso/destroy/{id}', 'Backend\CingresoController@destroy');
-            Route::get('/backend/cingreso/edit/{id}', 'Backend\CingresoController@edit');
-            Route::put('/backend/cingreso/update', ['as' => 'backend.cingreso.update', 'uses' => 'Backend\CingresoController@update']);
-            Route::get('/backend/cingreso/categoria/select2', 'Backend\CingresoController@select2Categoria');
-            Route::get('/backend/cingreso/cuenta/select2', 'Backend\CingresoController@select2Cuenta');
-            Route::get('/backend/cingreso/listTable', 'Backend\CingresoController@listTable');*/
+            
+            //Route::get('/backend/cingreso/destroy/{id}', 'Backend\CingresoController@destroy');
+            //Route::get('/backend/cingreso/edit/{id}', 'Backend\CingresoController@edit');
+            //Route::put('/backend/cingreso/update', ['as' => 'backend.cingreso.update', 'uses' => 'Backend\CingresoController@update']);
+            //Route::get('/backend/cingreso/categoria/select2', 'Backend\CingresoController@select2Categoria');
+            //Route::get('/backend/cingreso/cuenta/select2', 'Backend\CingresoController@select2Cuenta');
+            //Route::get('/backend/cingreso/listTable', 'Backend\CingresoController@listTable');
         });
-        Route::get('/backend/menu/show/{id}', 'Backend\MenuController@show');
     });

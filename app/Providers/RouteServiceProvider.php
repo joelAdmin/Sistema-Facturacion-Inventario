@@ -15,6 +15,7 @@ class RouteServiceProvider extends ServiceProvider
      * @var string
      */
     protected $namespace = 'App\Http\Controllers';
+    public const INDEX = '/index';
 
     /**
      * Define your route model bindings, pattern filters, etc.

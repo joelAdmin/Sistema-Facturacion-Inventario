@@ -13,7 +13,7 @@
 Route::group(['middleware' => ['web']], function () 
 {
    // Route::get('/', 'Frontend\PaginaController@index');
-   Route::get('/', 'Backend\AdminController@index');
+   //Route::get('/', 'Backend\AdminController@index');
     Route::get('/backend/menu/showAjax/{id}', 'Backend\MenuController@showAjax');
     Route::get('/backend/submenu/showAjax/{id}', 'Backend\SubmenuController@showAjax');
     Route::get('/frontend/noticias', 'Frontend\PaginaController@noticias');

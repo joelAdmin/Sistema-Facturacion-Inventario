@@ -165,10 +165,10 @@
                   
                   
                   <div class="">
-                  <a href="#" class="btn btn-block py-2 btn-facebook">
+                  <a href="/auth/facebook" class="btn btn-block py-2 btn-facebook">
                     <!--<span class="icon-facebook mr-3"></span>--> <i class="fa fa-facebook"></i> Iniciar sesión facebook
                   </a>
-                  <a href="#" class="btn btn-block py-2 btn-google">
+                  <a href="/redirect" class="btn btn-block py-2 btn-google">
                     <!--<span class="icon-google mr-3"></span>-->
                     <i class="fa fa-google"></i> Iniciar sesión Google</a>
                   </div>
