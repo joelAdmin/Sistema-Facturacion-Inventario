@@ -58,7 +58,13 @@ class HtmlProvider extends ServiceProvider
             $user = \Auth::User();
             if(!empty($user->archivo_id))
             {
-                return $user->archivo->url.'/'.$user->archivo->nombre;
+                if(empty($user->archivo->url))
+                {
+                    return $user->archivo->nombre;
+                }else
+                {
+                    return $user->archivo->url.'/'.$user->archivo->nombre;
+                }
             }else
             {                
                 return 'img/avatar.png';
