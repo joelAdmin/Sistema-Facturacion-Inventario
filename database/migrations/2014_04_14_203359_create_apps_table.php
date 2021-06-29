@@ -21,6 +21,7 @@ class CreateAppsTable extends Migration
             $table->decimal('credito', 20, 2)->default(0);
             $table->integer('tipo')->default(1);
             $table->boolean('status');
+            $table->date('fechafin')->nullable();
             $table->timestamps();
         });
     }

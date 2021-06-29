@@ -203,4 +203,10 @@
 		public static function f_random($longitud)
 		{ 
 		}
+
+		public static function getSumarDia()
+		{
+			$fecha_actual = date("Y-m-d");
+			return  date("Y-m-d",strtotime($fecha_actual."+ 15 days")); 
+		}
     }

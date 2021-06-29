@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Request;
+use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Validator;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
@@ -50,6 +51,15 @@ class PermissionController extends Controller
     {
         return view('backend.view.403');
     }
+
+    public function pageLicencia()
+    {
+        if(Request::ajax())
+        {
+            return view('backend.view.licencia');
+        }
+    }
+
     /**
      * Show the form for creating a new resource.
      *

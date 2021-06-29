@@ -64,6 +64,7 @@ class Kernel extends HttpKernel
         //jl
         'permission' => \App\Http\Middleware\PermissionMiddleware::class,
         'role'       => \App\Http\Middleware\RoleMiddleware::class,
+        'fechalicencia' => \App\Http\Middleware\FechaLicenciaMiddleware::class,
     ];
 
     /**

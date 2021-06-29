@@ -158,7 +158,13 @@ class UserController extends Controller
     {
         $user = User::find($id);
         $roles = Role::all()->pluck('name', 'id');
-        $role_selected = Role::where('name', $user->getRoleNames())->get();
+        if(empty($user->getRoleNames()->count()))
+        {
+           $role_selected = new Role();
+        }else
+        {
+            $role_selected = Role::where('name', $user->getRoleNames())->get();
+        }
         return view('backend.form.editarUser', ['data'=>$user, 'roles'=>$roles, 'role_selected'=>$role_selected]);        
     }
 
@@ -205,8 +211,8 @@ class UserController extends Controller
             return response()->json(['fail' => true, 'errors' => $validator->getMessageBag()->toArray()]);
         }else
         {
-            $user->name  = $request['name'];
-            $user->email = $request['email'];
+            $user->name    = $request['name'];
+            $user->email   = $request['email'];
             if(!empty($request['password']))
             {
                 $user->password = \Hash::make($request['password']);
@@ -238,6 +244,15 @@ class UserController extends Controller
 
             if($user->save())
             {
+                if(empty($user->getRoleNames()->count()))
+                {
+                     $user->assignRole($request['role_id']);
+                }else
+                {
+                    $role = Role::where('name', $user->getRoleNames())->get();
+                    $user->removeRole($role->first()->id);
+                    $user->assignRole($request['role_id']);
+                }
                 return response()->json(['success' => true, 'message' => trans('message_success')]);
             }
         }

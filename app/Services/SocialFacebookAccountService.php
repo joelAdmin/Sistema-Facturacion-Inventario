@@ -19,6 +19,7 @@ use App\Models\Backend\Persona;
 use App\Models\Backend\Tipopago;
 use App\Models\Backend\Tipoplazo;
 use App\Models\Backend\Archivo;
+use App\Lib\Functions;
 use App\User;
 
 class SocialFacebookAccountService
@@ -54,6 +55,7 @@ class SocialFacebookAccountService
                 $app->descripcion = 'Cuenta creada desde la web en tipo prueba.';
                 $app->sms = $code;
                 $app->status = true;
+                $app->fechafin = Functions::getSumarDia();
                 
                 $user = new User();
                 if($app->save())

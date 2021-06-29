@@ -21,6 +21,8 @@
         Route::get('/callback', 'Backend\SocialAuthGoogleController@callback');
 
         Route::get('403', 'Backend\PermissionController@page403');
+        //Route::get('licencia', 'Backend\PermissionController@pageLicencia');
+        Route::get('licencia', 'Backend\AdminController@pageLicencia');
        
         Route::post('/login', 'Backend\AuthController@login');
         Route::post('/backend/app/store', 'Backend\AdminController@storeNewApp');
@@ -32,13 +34,18 @@
         Route::get('/backend/app/resendcodepass', 'Backend\AuthController@resendcodepass');
         Route::post('/validacodepass', 'Backend\AuthController@validacodepass');
         Route::post('/updatepass', 'Backend\UserController@updatepass');
+            
+        Route::get('/index/dashboard/fechaBox/{fecha}', 'Backend\AdminController@fechaBox')->middleware('auth');
+        Route::get('/backend/compra/listTable', 'Backend\CompraController@listTable')->middleware('auth');
+        Route::get('/backend/venta/listTable', 'Backend\VentaController@listTable')->middleware('auth');
+        Route::get('/backend/producto/listTable', 'Backend\ProductoController@listTable')->middleware('auth');
 
-        Route::get('/index', 'Backend\AdminController@inicio')->middleware('auth');
-        Route::get('/index/{anio}', 'Backend\AdminController@inicio')->middleware('auth');     
-        Route::get('/index/dashboard/fechaBox/{fecha}', 'Backend\AdminController@fechaBox')->middleware('auth');     
-        
-        Route::group(['before' => 'auth'], function()
+        Route::group(['middleware' => ['fechalicencia', 'auth']], function()
         {
+
+            Route::get('/index', 'Backend\AdminController@inicio');
+            Route::get('/index/{anio}', 'Backend\AdminController@inicio');    
+
             Route::get('/backend/informe/compra', 'Backend\CompraController@informe');
             Route::get('/backend/informe/venta', 'Backend\VentaController@informe');
             Route::get('/backend/informe/traslado', 'Backend\TrasladoController@informe');         
@@ -109,7 +116,7 @@
             //Route::group(['middleware' =>['permission:datoiniciales']], function(){});
             Route::get('/backend/producto/store',  'Backend\ProductoController@index');
             Route::post('/backend/producto/store',  'Backend\ProductoController@store');
-            Route::get('/backend/producto/listTable', 'Backend\ProductoController@listTable');
+            
             Route::get('/backend/producto/destroy/{id}', 'Backend\ProductoController@destroy');
             Route::get('/backend/producto/edit/{id}', 'Backend\ProductoController@edit');
             Route::put('/backend/producto/update', ['as' => 'backend.producto.update', 'uses' => 'Backend\ProductoController@update']);
@@ -170,7 +177,7 @@
             Route::post('/backend/compra/factura/store',  'Backend\CompraController@store');
             Route::get('/backend/compra/storeTemp',  'Backend\CompraController@storeTemp');
             Route::get('/backend/compra/storeCodigoTemp',  'Backend\CompraController@storeCodigoTemp');
-            Route::get('/backend/compra/listTable', 'Backend\CompraController@listTable');
+           
             Route::get('/backend/compra/listTableInforme', 'Backend\CompraController@listTableInforme');
             Route::get('/backend/compra/listTableResumen', 'Backend\CompraController@listTableResumen');            
             Route::get('/backend/compra/listTableTemp', 'Backend\CompraController@listTableTemp');
@@ -195,7 +202,7 @@
 
             Route::get('/backend/venta/factura/store',  'Backend\VentaController@index');
             Route::post('/backend/venta/factura/store',  'Backend\VentaController@store');
-            Route::get('/backend/venta/listTable', 'Backend\VentaController@listTable');
+            
             Route::get('/backend/venta/listTableInforme', 'Backend\VentaController@listTableInforme');
             Route::get('/backend/venta/listTableTemp', 'Backend\VentaController@listTableTemp');
             Route::get('/backend/venta/listTableResumen', 'Backend\VentaController@listTableResumen');
@@ -218,7 +225,6 @@
             Route::get('/backend/venta/select2', 'Backend\VentaController@select2');
 
             Route::get('/backend/venta/imprimirTicket', 'Backend\VentaController@imprimirTicket');
-
 
             Route::get('/backend/proveedore/store',  'Backend\ProveedoreController@store');
             Route::post('/backend/proveedore/store',  'Backend\ProveedoreController@store');

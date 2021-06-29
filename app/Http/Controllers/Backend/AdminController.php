@@ -66,6 +66,7 @@ class AdminController extends Controller
                 $app->descripcion = 'Cuenta creada desde la web en tipo prueba.';
                 $app->sms = $code;
                 $app->status = true;
+                $app->fechafin = Functions::getSumarDia();
                 $user = new User();
                 if($app->save())
                 {
@@ -527,6 +528,20 @@ class AdminController extends Controller
                                                                                                         'color2'=>$color2,
                                                                                                             'anio'=>$anio
                                                 ]);
+    }
+
+    public function pageLicencia()
+    {
+        if(Request::ajax())
+        {
+            return view('backend.view.licencia');
+        }else
+        {
+            return $this->inicio();
+            /*session()->flash('messageError', '');
+            //return redirect()->to('/');
+            return Redirect::intended('/index');*/
+        }
     }
 
     /*public function inicio()

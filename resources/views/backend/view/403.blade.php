@@ -1,3 +1,21 @@
+<section class="content-header">
+    <h1>
+        PANEL DE CONTROL
+        <small>Version 1.0</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="/index"><i class="fa fa-dashboard"></i> Inicio panel</a></li>
+        <!--<li class="active">Dashboard</li>-->
+    </ol>
+</section>
+    <section class="content">
+      <div class="callout callout-danger">
+        <h4>Acceso denegado</h4>
+        No, tiene permisos para acceder a este modulo, por favor contacte su administrador de sistemas, Gracias.
+        <a href="/">Volver a inicio</a>
+      </div>
+    </section>
+<!-- inicipo modal -->
 <!-- inicipo modal -->
 <div class="modal modal-danger fade in" id="modal_bloqueo" style="display: block; padding-right: 17px;">
     <div class="modal-dialog">
